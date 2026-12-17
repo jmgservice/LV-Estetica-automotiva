@@ -909,6 +909,48 @@
   </div>
 </div>
 
+<!-- ===== FOTOS NOVAS: salve em img/ como lv-foto-1, lv-foto-2 ... até lv-foto-20 ===== -->
+<script>
+(function () {
+  var TOTAL = 20;
+  var EXT = ['webp', 'jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
+  var grid = document.querySelector('.gallery__grid');
+  if (!grid) return;
+  var modelo = grid.querySelector('.gallery-item__zoom');
+
+  for (var i = 1; i <= TOTAL; i++) (function (n) {
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'gallery-item';
+    item.style.display = 'none';
+    item.setAttribute('data-gallery-trigger', '');
+    item.dataset.title = 'Lavagem na LV';
+    item.dataset.desc = 'Veículo lavado e finalizado na LV Estética Automotiva.';
+
+    var img = document.createElement('img');
+    img.alt = 'Veículo lavado na LV Estética Automotiva em Passo Fundo';
+    img.decoding = 'async';
+    item.appendChild(img);
+    if (modelo) item.appendChild(modelo.cloneNode(true));
+    item.insertAdjacentHTML('beforeend',
+      '<span class="gallery-item__label"><strong>Lavagem na LV</strong><span>Resultado na entrega</span></span>');
+    grid.appendChild(item);
+
+    var tentativa = 0;
+    img.onload = function () {
+      item.dataset.img = img.getAttribute('src');
+      item.style.display = '';
+    };
+    img.onerror = function () {
+      tentativa++;
+      if (tentativa < EXT.length) img.src = 'img/lv-foto-' + n + '.' + EXT[tentativa];
+      else item.remove();
+    };
+    img.src = 'img/lv-foto-' + n + '.' + EXT[0];
+  })(i);
+})();
+</script>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 
